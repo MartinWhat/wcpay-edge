@@ -1,3 +1,4 @@
+import { SiAlipay } from "@icons-pack/react-simple-icons";
 import { type ImgHTMLAttributes, useEffect, useState } from "react";
 import {
 	directAssetIconUrls,
@@ -38,6 +39,17 @@ export function ProviderIcon({
 	provider: string;
 }) {
 	const [index, setIndex] = useState(0);
+	if (kind === "fiat" && provider.trim().toLowerCase() === "alipay") {
+		return (
+			<SiAlipay
+				aria-hidden="true"
+				className={props.className}
+				color="default"
+				height={props.height}
+				width={props.width}
+			/>
+		);
+	}
 	const sources = providerIconUrls(kind === "fiat" ? "wallet" : kind, provider);
 	const src = sources[index];
 	if (!src) return null;

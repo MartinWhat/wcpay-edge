@@ -7,9 +7,12 @@ export function NetworkLabel({
 	displayName?: string;
 	network: string;
 }) {
+	const name = displayName?.trim() || network;
+	if (network.trim().toLowerCase() === "alipay")
+		return <ProviderLabel kind="fiat" name={name} provider={network} />;
 	return (
 		<AssetLabel
-			label={displayName?.trim() || network}
+			label={name}
 			network={network}
 			symbol=""
 		/>
@@ -54,18 +57,28 @@ export function AssetLabel({
 	networkIndependent?: boolean;
 	symbol?: string;
 }) {
+	const assetSymbol = symbol ?? label.split(" · ")[0];
+	const isAlipayCny =
+		network.trim().toLowerCase() === "alipay" &&
+		assetSymbol.trim().toUpperCase() === "CNY";
 	return (
 		<span className="flex min-w-0 items-center gap-2">
 			<span className="flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted">
-				<AssetIcon
-					className="size-5 rounded-full object-contain"
-					contractAddress={contractAddress}
-					height={20}
-					network={network}
-					networkIndependent={networkIndependent}
-					symbol={symbol ?? label.split(" · ")[0]}
-					width={20}
-				/>
+				{isAlipayCny ? (
+					<span aria-hidden="true" className="font-medium text-sm">
+						{"\u00a5"}
+					</span>
+				) : (
+					<AssetIcon
+						className="size-5 rounded-full object-contain"
+						contractAddress={contractAddress}
+						height={20}
+						network={network}
+						networkIndependent={networkIndependent}
+						symbol={assetSymbol}
+						width={20}
+					/>
+				)}
 			</span>
 			<span className="truncate">{label}</span>
 		</span>

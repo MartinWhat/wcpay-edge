@@ -1,5 +1,6 @@
 import { ArrowLeft, Building2, Link2, WalletCards } from "lucide-react";
 import { useState } from "react";
+import { ProviderIcon } from "#/components/crypto-icons/crypto-icon";
 import { AssetLabel, NetworkLabel } from "#/components/crypto-icons/labels";
 import { Button } from "#/components/ui/button";
 import {
@@ -334,5 +335,15 @@ function kindLabel(kind: RailKind | "") {
 function kindIcon(kind: RailKind) {
 	if (kind === "chain") return <Link2 className="size-5" />;
 	if (kind === "exchange") return <Building2 className="size-5" />;
+	if (kind === "fiat")
+		return (
+			<ProviderIcon
+				className="size-5"
+				height={20}
+				kind="fiat"
+				provider="alipay"
+				width={20}
+			/>
+		);
 	return <WalletCards className="size-5" />;
 }
